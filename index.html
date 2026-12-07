@@ -270,6 +270,43 @@
   .org-link { background: none; border: none; color: var(--text-muted); font-family: var(--font-body); font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 10px; }
   .hub-card { width: 100%; text-align: left; border: none; cursor: pointer; border-radius: var(--radius-lg); padding: 24px 22px; color: var(--deep); background: var(--grad-main); box-shadow: 0 8px 32px rgba(0,201,167,0.3); font-family: var(--font-body); transition: var(--transition); }
   .hub-card:active { transform: scale(0.98); }
+  .org-mode { display: flex; gap: 6px; margin-top: 14px; }
+  .org-mode button { border: 1.5px solid var(--border); background: var(--bg-surface); color: var(--text-muted); border-radius: 99px; padding: 9px 16px; font-family: var(--font-body); font-size: 0.8rem; cursor: pointer; transition: var(--transition); min-height: 40px; }
+  .org-mode button.on { border-color: transparent; background: var(--grad-warm); color: #fff; box-shadow: 0 4px 14px rgba(224,64,160,0.25); }
+  .exam-date { display: inline-block; margin-top: 4px; margin-right: 4px; font-size: 0.75rem; color: var(--text-light); background: rgba(201,168,76,0.14); padding: 3px 10px; border-radius: 99px; }
+  .exam-date.soon { background: rgba(224,64,160,0.14); }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
+  .cal-title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+  .cal-title::first-letter { text-transform: uppercase; }
+  .cal-nav { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--bg-surface); color: var(--text-light); font-size: 1.1rem; cursor: pointer; }
+  .cal-filter { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .cal-filter button { border: 1.5px solid var(--border); background: none; color: var(--text-muted); border-radius: 99px; padding: 6px 14px; font-family: var(--font-body); font-size: 0.75rem; cursor: pointer; min-height: 36px; }
+  .cal-filter button.on { border-color: var(--text-light); color: var(--text-light); font-weight: 600; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; }
+  .cal-dow { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-align: center; padding: 4px 0; }
+  .cal-day { height: clamp(50px, 13vw, 66px); border-radius: 12px; border: 1px solid var(--border); background: var(--bg-surface); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 5px 2px 4px; gap: 3px; cursor: pointer; overflow: hidden; font-family: var(--font-body); color: var(--text-light); position: relative; min-width: 0; }
+  .cal-day.out { opacity: 0.3; }
+  .cal-day.today { border: 1.5px solid transparent; background: linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box, var(--grad-main) border-box; }
+  .cal-day.sel { box-shadow: 0 0 0 2px var(--text-light); }
+  .cal-day.has-exam { background: linear-gradient(160deg, rgba(201,168,76,0.22), rgba(224,64,160,0.14)); }
+  .cal-num { font-size: 0.8rem; font-weight: 600; line-height: 1; }
+  .cal-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; }
+  .cal-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .cal-dot.carlos { background: var(--teal); } .cal-dot.sanaa { background: var(--pink); }
+  .cal-ex { font-size: 0.5rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; color: var(--gold); line-height: 1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-legend { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 0.7rem; color: var(--text-muted); margin: 10px 0 4px; }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .cal-detail { margin-top: 14px; }
+  .cal-detail-date { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .cal-detail-date::first-letter { text-transform: uppercase; }
+  .cal-who { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; margin: 10px 0 4px; }
+  .cal-who.carlos { color: var(--teal); } .cal-who.sanaa { color: var(--pink); }
+  .cal-row { display: flex; gap: 8px; align-items: baseline; font-size: 0.86rem; line-height: 1.45; padding: 3px 0; }
+  .cal-row .k { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); min-width: 70px; flex: none; }
+  .cal-row.done .t { text-decoration: line-through; color: var(--text-muted); }
+  .cal-row.is-exam .t { font-weight: 700; }
+  .cal-row.is-big .t { font-weight: 600; }
+  .cal-ex.due { color: var(--pink); }
   .hub-soon { width: 100%; border-radius: var(--radius-lg); padding: 20px 22px; border: 1.5px dashed var(--border); color: var(--text-muted); font-size: 0.85rem; margin-top: 14px; text-align: center; }
 </style>
 </head>
@@ -353,6 +390,11 @@
     </div>
     <div id="org-main" style="display:none;width:100%;flex-direction:column;align-items:center;">
       <div class="section-title">Organización 📋</div>
+      <div class="org-mode">
+        <button id="org-mode-planes" class="on" onclick="orgSetMode('planes')">📋 Planes</button>
+        <button id="org-mode-cal" onclick="orgSetMode('cal')">📅 Calendario</button>
+      </div>
+      <div id="org-planes" style="width:100%;display:flex;flex-direction:column;align-items:center;">
       <div class="org-seg" role="tablist">
         <button id="org-tab-me" class="on" onclick="orgSetView('me')">Lo mío</button>
         <button id="org-tab-other" onclick="orgSetView('other')">Lo de…</button>
@@ -369,6 +411,8 @@
         </div>
         <div class="org-error" id="org-backup-msg" style="color:var(--text-muted);"></div>
       </div>
+      </div>
+      <div id="org-cal" style="display:none;width:100%;flex-direction:column;"></div>
     </div>
     <div id="org-loading" class="loading-dots"><span></span><span></span><span></span></div>
   </div>
@@ -1886,6 +1930,10 @@ let orgEditing = false;
 let orgShowPast = false;
 let orgSaveTimer = null;
 let orgRestoreArmed = false;
+let orgMode = 'planes';
+let orgCalMonth = null;
+let orgCalSel = null;
+let orgCalFilter = 'ambos';
 
 function orgEsc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function orgOther() { return orgPersona === 'carlos' ? 'sanaa' : 'carlos'; }
@@ -1917,6 +1965,7 @@ async function orgOpen() {
   orgShow('org-main', true);
   await orgLoad();
   orgRenderList();
+  orgSetMode(orgMode);
   orgBackupCheck();
 }
 
@@ -1957,7 +2006,7 @@ function orgFmtDay(iso) { const [y, m, d] = iso.split('-').map(Number); return n
 
 function orgCardSub(plan) {
   const p = orgProgress(plan);
-  if (plan.tipo === 'examenes') return `${(plan.datos.examenes || []).length} exámenes · ${p.done} de ${p.total} casillas`;
+  if (plan.tipo === 'examenes') { const nx = orgNextExam(plan); return `${(plan.datos.examenes || []).length} exámenes · ${p.done} de ${p.total} casillas` + (nx ? ` · ${nx.titulo} ${orgDaysText(nx.fecha)}` : ''); }
   const today = (plan.datos.dias || []).find(d => d.fecha === orgTodayISO());
   if (today) { const it = [...today.ob, ...today.av]; return `Hoy: ${it.filter(i => i.h).length} de ${it.length} hechas`; }
   return `${p.done} de ${p.total} tareas hechas`;
@@ -2003,6 +2052,7 @@ function orgNewForm(tipo, planId) {
     f.innerHTML = `${planId ? '' : `<div class="org-field"><label for="nf-titulo">Nombre del plan</label><input class="org-input" id="nf-titulo" placeholder="p. ej. Enero"></div>`}
       <div class="org-field"><label for="nf-examen">Asignatura o examen</label><input class="org-input" id="nf-examen" placeholder="p. ej. Inorgánica"></div>
       <div class="org-field"><label for="nf-nota">Nota (opcional)</label><input class="org-input" id="nf-nota" placeholder="p. ej. 60 % · mínimo 5"></div>
+      <div class="org-field"><label for="nf-fecha">Fecha del examen (opcional)</label><input class="org-input" id="nf-fecha" type="date"></div>
       <div class="org-field"><label for="nf-cols">Columnas, separadas por comas</label><input class="org-input" id="nf-cols" value="Teoría, Práctica"></div>
       <div style="display:flex;gap:10px;"><div class="org-field"><label for="nf-desde">Desde el tema</label><input class="org-input" id="nf-desde" type="number" inputmode="numeric" value="1" min="0"></div>
       <div class="org-field"><label for="nf-hasta">Hasta el tema</label><input class="org-input" id="nf-hasta" type="number" inputmode="numeric" value="9" min="0"></div></div>
@@ -2020,13 +2070,15 @@ function orgNewForm(tipo, planId) {
   goTo('screen-plan-new');
 }
 
-function orgExamFrom(nombre, nota, cols, desde, hasta, extras) {
+function orgExamFrom(nombre, nota, cols, desde, hasta, extras, fecha) {
   const columnas = cols.split(',').map(s => s.trim()).filter(Boolean);
   if (!columnas.length) columnas.push('Hecho');
   const filas = [];
   for (let n = desde; n <= hasta; n++) filas.push({ nombre: 'Tema ' + n, m: columnas.map(() => false) });
   extras.split(',').map(s => s.trim()).filter(Boolean).forEach(x => filas.push({ nombre: x, m: columnas.map(() => false) }));
-  return { titulo: nombre, nota, columnas, filas };
+  const ex = { titulo: nombre, nota, columnas, filas };
+  if (fecha) ex.fecha = fecha;
+  return ex;
 }
 
 async function orgInsert(tipo, titulo, datos) {
@@ -2042,7 +2094,7 @@ async function orgCreateExam(planId) {
   const desde = parseInt(orgEl('nf-desde').value, 10), hasta = parseInt(orgEl('nf-hasta').value, 10);
   if (!nombre) { err.textContent = 'Escribe el nombre del examen.'; return; }
   if (isNaN(desde) || isNaN(hasta) || hasta < desde || hasta - desde > 60) { err.textContent = 'Revisa los números de los temas.'; return; }
-  const ex = orgExamFrom(nombre, orgEl('nf-nota').value.trim(), orgEl('nf-cols').value, desde, hasta, orgEl('nf-extra').value);
+  const ex = orgExamFrom(nombre, orgEl('nf-nota').value.trim(), orgEl('nf-cols').value, desde, hasta, orgEl('nf-extra').value, orgEl('nf-fecha').value);
   try {
     if (planId) { const p = orgPlans.find(x => x.id === planId); p.datos.examenes.push(ex); orgCurrent = p; orgQueueSave(); orgRenderPlan(); goTo('screen-plan'); }
     else { const titulo = orgEl('nf-titulo').value.trim() || nombre; const p = await orgInsert('examenes', titulo, { examenes: [ex] }); orgOpenPlan(p.id); }
@@ -2147,8 +2199,9 @@ function orgRenderExams(p, mine) {
       <div class="exam-head">
         <div style="flex:1;min-width:0;">
           ${E ? `<input class="org-input" value="${orgEsc(ex.titulo)}" oninput="orgCurrent.datos.examenes[${ei}].titulo=this.value;orgQueueSave()" aria-label="Nombre del examen">
-                 <input class="org-input" style="margin-top:6px;font-size:14px;" placeholder="Nota (opcional)" value="${orgEsc(ex.nota)}" oninput="orgCurrent.datos.examenes[${ei}].nota=this.value;orgQueueSave()" aria-label="Nota">`
-              : `<div class="exam-title">${orgEsc(ex.titulo)}</div>${ex.nota ? `<span class="exam-note">${orgEsc(ex.nota)}</span>` : ''}`}
+                 <input class="org-input" style="margin-top:6px;font-size:14px;" placeholder="Nota (opcional)" value="${orgEsc(ex.nota)}" oninput="orgCurrent.datos.examenes[${ei}].nota=this.value;orgQueueSave()" aria-label="Nota">
+                 <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:0.75rem;color:var(--text-muted);">Fecha <input class="org-input" type="date" style="font-size:14px;padding:8px;" value="${orgEsc(ex.fecha || '')}" onchange="orgSetExamDate(${ei},this.value)"></label>`
+              : `<div class="exam-title">${orgEsc(ex.titulo)}</div>${ex.nota ? `<span class="exam-note">${orgEsc(ex.nota)}</span>` : ''}${orgExamDateChip(ex)}`}
         </div>
         <div class="exam-pct">${orgExamProgress(ex)}%</div>
       </div>
@@ -2278,6 +2331,87 @@ async function orgBackupRestore() {
   sessionStorage.setItem('appUnlockedSession', 'true');
   msg.textContent = 'Progreso recuperado ✓ Recargando…';
   setTimeout(() => location.reload(), 1200);
+}
+
+// ---------- fechas de examen ----------
+function orgDaysUntil(iso) { const [y, m, d] = iso.split('-').map(Number); const t = new Date(); return Math.round((new Date(y, m - 1, d) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000); }
+function orgDaysText(iso) { const n = orgDaysUntil(iso); return n === 0 ? 'hoy' : n === 1 ? 'mañana' : n > 1 ? `en ${n} días` : n === -1 ? 'ayer' : `hace ${-n} días`; }
+function orgExamDateChip(ex) {
+  if (!ex.fecha) return '';
+  const n = orgDaysUntil(ex.fecha);
+  return `<span class="exam-date ${n >= 0 && n <= 7 ? 'soon' : ''}">📅 ${orgEsc(orgFmtDay(ex.fecha))} · ${orgDaysText(ex.fecha)}</span>`;
+}
+function orgNextExam(plan) { return (plan.datos.examenes || []).filter(e => e.fecha && orgDaysUntil(e.fecha) >= 0).sort((a, b) => a.fecha.localeCompare(b.fecha))[0] || null; }
+function orgSetExamDate(ei, v) { const ex = orgCurrent.datos.examenes[ei]; if (v) ex.fecha = v; else delete ex.fecha; orgQueueSave(); orgRenderPlan(); }
+
+// ---------- vista de calendario (los dos, solo lectura) ----------
+function orgSetMode(m) {
+  orgMode = m;
+  orgEl('org-mode-planes').classList.toggle('on', m === 'planes');
+  orgEl('org-mode-cal').classList.toggle('on', m === 'cal');
+  orgEl('org-planes').style.display = m === 'planes' ? 'flex' : 'none';
+  orgEl('org-cal').style.display = m === 'cal' ? 'flex' : 'none';
+  if (m === 'cal') {
+    if (!orgCalMonth) { const t = new Date(); orgCalMonth = new Date(t.getFullYear(), t.getMonth(), 1); }
+    if (!orgCalSel) orgCalSel = orgTodayISO();
+    orgRenderCal();
+  }
+}
+function orgCalEvents() {
+  const ev = {};
+  const add = (f, e) => { (ev[f] = ev[f] || []).push(e); };
+  orgPlans.forEach(p => {
+    if (orgCalFilter === 'me' && p.persona !== orgPersona) return;
+    if (orgCalFilter === 'other' && p.persona === orgPersona) return;
+    if (p.tipo === 'examenes') (p.datos.examenes || []).forEach(ex => { if (ex.fecha) add(ex.fecha, { persona: p.persona, k: 'examen', t: ex.titulo + (ex.nota ? ' · ' + ex.nota : ''), plan: p.id }); });
+    else (p.datos.dias || []).forEach(d => {
+      d.ob.forEach(i => add(d.fecha, { persona: p.persona, k: 'ob', t: i.t, h: i.h, plan: p.id }));
+      d.av.forEach(i => add(d.fecha, { persona: p.persona, k: 'av', t: i.t, h: i.h, plan: p.id }));
+    });
+  });
+  return ev;
+}
+function orgCalMove(n) { orgCalMonth = new Date(orgCalMonth.getFullYear(), orgCalMonth.getMonth() + n, 1); orgRenderCal(); }
+function orgCalPick(iso) { orgCalSel = iso; orgRenderCal(); }
+function orgCalSetFilter(f) { orgCalFilter = f; orgRenderCal(); }
+function orgRenderCal() {
+  const ev = orgCalEvents(), today = orgTodayISO();
+  const y = orgCalMonth.getFullYear(), m = orgCalMonth.getMonth();
+  const start = new Date(y, m, 1 - ((new Date(y, m, 1).getDay() + 6) % 7));
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = iso(d);
+    if (i === 35 && d.getMonth() !== m) break;
+    const list = ev[k] || [], exams = list.filter(e => e.k === 'examen'), dues = list.filter(e => e.k === 'ob' && orgIsBig(e.t));
+    const people = ['carlos', 'sanaa'].filter(pp => list.some(e => e.persona === pp && e.k !== 'examen'));
+    cells += `<button class="cal-day ${d.getMonth() !== m ? 'out' : ''} ${k === today ? 'today' : ''} ${k === orgCalSel ? 'sel' : ''} ${exams.length ? 'has-exam' : ''}" onclick="orgCalPick('${k}')" aria-label="${orgEsc(orgFmtDay(k))}${exams.length ? ', examen' : ''}${list.length ? ', ' + list.length + ' cosas' : ''}">
+      <span class="cal-num">${d.getDate()}</span>
+      ${exams.length ? `<span class="cal-ex">${orgEsc(exams[0].t.split(' · ')[0])}</span>` : dues.length ? `<span class="cal-ex due">${orgEsc(dues[0].t.split(/[\s(]/)[0])}</span>` : ''}
+      <span class="cal-dots">${people.map(pp => `<span class="cal-dot ${pp}"></span>`).join('')}</span>
+    </button>`;
+  }
+  const sel = (ev[orgCalSel] || []);
+  const label = { examen: 'Examen', ob: 'Obligación', av: 'Avanzar' };
+  const detail = sel.length ? ['carlos', 'sanaa'].map(pp => {
+    const it = sel.filter(e => e.persona === pp).sort((a, b) => ['examen', 'ob', 'av'].indexOf(a.k) - ['examen', 'ob', 'av'].indexOf(b.k));
+    if (!it.length) return '';
+    return `<div class="cal-who ${pp}">${orgEsc(ORG_NOMBRES[pp])}</div>` + it.map(e => `<div class="cal-row ${e.h ? 'done' : ''} ${e.k === 'examen' ? 'is-exam' : ''} ${e.k === 'ob' && orgIsBig(e.t) ? 'is-big' : ''}"><span class="k">${e.k === 'examen' ? '📅 ' : ''}${label[e.k]}</span><span class="t">${orgEsc(e.t)}</span></div>`).join('');
+  }).join('') : '<div class="empty-col">Nada previsto este día.</div>';
+  orgEl('org-cal').innerHTML = `
+    <div class="cal-filter">
+      <button class="${orgCalFilter === 'ambos' ? 'on' : ''}" onclick="orgCalSetFilter('ambos')">Los dos</button>
+      <button class="${orgCalFilter === 'me' ? 'on' : ''}" onclick="orgCalSetFilter('me')">Solo yo</button>
+      <button class="${orgCalFilter === 'other' ? 'on' : ''}" onclick="orgCalSetFilter('other')">Solo ${orgEsc(ORG_NOMBRES[orgOther()])}</button>
+    </div>
+    <div class="cal-head">
+      <button class="cal-nav" onclick="orgCalMove(-1)" aria-label="Mes anterior">‹</button>
+      <span class="cal-title">${orgEsc(orgCalMonth.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }))}</span>
+      <button class="cal-nav" onclick="orgCalMove(1)" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="cal-grid">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<div class="cal-dow">${x}</div>`).join('')}${cells}</div>
+    <div class="cal-legend"><span><span class="cal-dot carlos"></span>Carlos</span><span><span class="cal-dot sanaa"></span>Sanaa</span><span>📅 Examen</span><span style="color:var(--pink);font-weight:700;">ENTREGA</span></div>
+    <div class="card cal-detail"><div class="cal-detail-date">${orgEsc(orgFmtDay(orgCalSel))}</div>${detail}</div>`;
 }
 </script>
 
