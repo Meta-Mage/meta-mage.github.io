@@ -6,6 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
@@ -201,6 +202,75 @@
   .flecha-real { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: white; font-size: 1.2rem; cursor: pointer; }
   .flecha-real:disabled { opacity: 0.2; cursor: default; }
   .libro-contador-real { color: rgba(255,255,255,0.5); font-size: 0.75rem; margin-top: 14px; }
+
+  /* ===== NUEVA SECCIÓN: ORGANIZACIÓN CONJUNTA ===== */
+  .puerta-espacio { background: linear-gradient(135deg, #1A0A2E 0%, #5B2D8E 70%, #1B4FD8 130%); box-shadow: 0 8px 32px rgba(91,45,142,0.35); }
+  .org-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .org-user { font-size: 0.72rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .org-user button { background: none; border: none; color: var(--text-muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 8px 0; }
+  .org-seg { display: flex; width: 100%; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 99px; padding: 4px; margin: 16px 0 18px; }
+  .org-seg button { flex: 1; border: none; background: none; border-radius: 99px; padding: 11px 8px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+  .org-seg button.on { background: var(--text-light); color: var(--bg); box-shadow: 0 4px 14px rgba(24,18,43,0.18); }
+  .org-list { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .org-card { width: 100%; text-align: left; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 18px 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(91,45,142,0.07); transition: var(--transition); color: var(--text-light); font-family: var(--font-body); }
+  .org-card:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(91,45,142,0.14); }
+  .org-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .org-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+  .org-tag { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+  .org-card-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+  .org-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+  .org-bar > div { height: 100%; background: var(--grad-main); border-radius: 99px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+  .org-bar.warm > div { background: var(--grad-warm); }
+  .org-empty { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; background: var(--bg-surface); border: 1.5px dashed var(--border); border-radius: var(--radius-md); width: 100%; }
+  .org-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; width: 100%; }
+  .org-saving { font-size: 0.7rem; color: var(--text-muted); min-height: 1em; text-align: right; }
+  .org-field { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; }
+  .org-field label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .org-input { background: var(--bg-surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text-light); font-family: var(--font-body); font-size: 16px; padding: 12px 14px; width: 100%; outline: none; transition: var(--transition); }
+  .org-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,201,167,0.12); }
+  textarea.org-input { min-height: 140px; font-size: 14px; line-height: 1.5; resize: vertical; }
+  .org-error { font-size: 0.8rem; color: var(--rose); min-height: 1.2em; }
+  /* exámenes */
+  .exam { width: 100%; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(91,45,142,0.06); }
+  .exam-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .exam-title { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .exam-note { display: inline-block; margin-top: 4px; font-size: 0.75rem; color: var(--purple); background: rgba(91,45,142,0.08); padding: 3px 10px; border-radius: 99px; }
+  body.dark-mode .exam-note { color: #CDB4F0; background: rgba(205,180,240,0.1); }
+  .exam-pct { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; background: var(--grad-warm); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; white-space: nowrap; }
+  .exam-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.85rem; }
+  .exam-table th { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; padding: 6px 4px; text-align: center; }
+  .exam-table th:first-child, .exam-table td:first-child { text-align: left; }
+  .exam-table td { border-top: 1px solid var(--border); padding: 3px 4px; text-align: center; }
+  .exam-table td:first-child { color: var(--text-light); padding-left: 2px; }
+  .chk { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--border); background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: var(--transition); color: var(--deep); font-size: 1rem; }
+  .chk.on { background: linear-gradient(135deg, #9EF01A 0%, #00C9A7 100%); border-color: transparent; box-shadow: 0 3px 10px rgba(0,201,167,0.3); font-weight: 700; }
+  .chk:disabled { cursor: default; }
+  .chk.small { width: 30px; height: 30px; border-radius: 9px; flex: none; }
+  /* cronograma */
+  .day { width: 100%; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(91,45,142,0.06); }
+  .day.today { border: 1.5px solid transparent; background: linear-gradient(var(--bg-surface), var(--bg-surface)) padding-box, var(--grad-main) border-box; box-shadow: 0 8px 26px rgba(0,201,167,0.18); }
+  .day.past { opacity: 0.6; }
+  .day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .day-date { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+  .day-date::first-letter { text-transform: uppercase; }
+  .day-badge { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--grad-main); color: var(--deep); font-weight: 600; }
+  .day-cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+  @media (max-width: 420px) { .day-cols { grid-template-columns: minmax(0,1fr); gap: 10px; } }
+  .day-col-label { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
+  .day-col-label.ob { color: var(--pink); } .day-col-label.av { color: var(--teal); }
+  .item { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; }
+  .item-text { font-size: 0.86rem; line-height: 1.45; color: var(--text-light); padding-top: 5px; flex: 1; overflow-wrap: anywhere; }
+  .item.done .item-text { text-decoration: line-through; color: var(--text-muted); }
+  .item.big .item-text { font-weight: 600; }
+  .item-x { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; padding: 6px; }
+  .item-add { display: flex; gap: 6px; margin-top: 6px; }
+  .item-add input { flex: 1; min-width: 0; font-size: 14px; padding: 8px 10px; }
+  .item-add button { border: none; background: rgba(91,45,142,0.08); color: var(--text-light); border-radius: 10px; padding: 0 12px; cursor: pointer; font-size: 1rem; }
+  .empty-col { font-size: 0.8rem; color: var(--text-muted); padding: 4px 0; }
+  .org-link { background: none; border: none; color: var(--text-muted); font-family: var(--font-body); font-size: 0.8rem; text-decoration: underline; cursor: pointer; padding: 10px; }
+  .hub-card { width: 100%; text-align: left; border: none; cursor: pointer; border-radius: var(--radius-lg); padding: 24px 22px; color: var(--deep); background: var(--grad-main); box-shadow: 0 8px 32px rgba(0,201,167,0.3); font-family: var(--font-body); transition: var(--transition); }
+  .hub-card:active { transform: scale(0.98); }
+  .hub-soon { width: 100%; border-radius: var(--radius-lg); padding: 20px 22px; border: 1.5px dashed var(--border); color: var(--text-muted); font-size: 0.85rem; margin-top: 14px; text-align: center; }
 </style>
 </head>
 <body class="light-mode">
@@ -241,6 +311,84 @@
       <div class="puerta-titulo">18 SEMANAS 🌱</div>
       <div class="puerta-sub">tu proceso hacia la libertad</div>
     </button>
+    <button class="puerta puerta-espacio" onclick="goTo('screen-espacio')">
+      <div class="puerta-titulo">NUESTRO ESPACIO 🗓️</div>
+      <div class="puerta-sub">lo que construimos juntos</div>
+    </button>
+  </div>
+
+  <!-- ===== SCREEN: NUESTRO ESPACIO (sección nueva, nombre provisional) ===== -->
+  <div class="screen" id="screen-espacio">
+    <div class="nav-bar"><button class="btn btn-outline" onclick="goTo('screen-portal')">← Inicio</button></div>
+    <div class="title-main" style="font-size:clamp(2rem,7vw,3rem);">Nuestro espacio</div>
+    <div class="title-sub" style="margin-bottom:24px;">lo que construimos juntos</div>
+    <button class="hub-card" onclick="goTo('screen-org')">
+      <div class="puerta-titulo">Organización 📋</div>
+      <div class="puerta-sub">nuestros cronogramas y exámenes, y cómo vamos</div>
+    </button>
+    <div class="hub-soon">Aquí irán apareciendo más cosas ✨</div>
+  </div>
+
+  <!-- ===== SCREEN: ORGANIZACIÓN ===== -->
+  <div class="screen" id="screen-org">
+    <div class="org-top">
+      <button class="btn btn-outline" onclick="goTo('screen-espacio')">← Volver</button>
+      <div class="org-user" id="org-user"></div>
+    </div>
+    <div id="org-login" style="display:none;width:100%;flex-direction:column;align-items:center;gap:14px;">
+      <div class="section-title">Organización 📋</div>
+      <p class="body-text" style="font-size:0.88rem;">Entra con la cuenta que compartimos. Solo hace falta la primera vez en cada dispositivo.</p>
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="org-field"><label for="org-email">Correo</label><input class="org-input" id="org-email" type="email" autocomplete="username" inputmode="email"></div>
+        <div class="org-field"><label for="org-pass">Contraseña</label><input class="org-input" id="org-pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')orgLogin()"></div>
+        <div class="org-error" id="org-login-error"></div>
+        <button class="btn btn-primary" id="org-login-btn" onclick="orgLogin()">Entrar</button>
+      </div>
+    </div>
+    <div id="org-who" style="display:none;width:100%;flex-direction:column;align-items:center;gap:14px;">
+      <div class="section-title">¿Quién eres? 👋</div>
+      <p class="body-text" style="font-size:0.88rem;">Solo te lo pregunto una vez en este dispositivo.</p>
+      <button class="btn btn-warm btn-lg" style="width:100%;max-width:280px;" onclick="orgSetPersona('sanaa')">Soy Sanaa</button>
+      <button class="btn btn-primary btn-lg" style="width:100%;max-width:280px;" onclick="orgSetPersona('carlos')">Soy Carlos</button>
+    </div>
+    <div id="org-main" style="display:none;width:100%;flex-direction:column;align-items:center;">
+      <div class="section-title">Organización 📋</div>
+      <div class="org-seg" role="tablist">
+        <button id="org-tab-me" class="on" onclick="orgSetView('me')">Lo mío</button>
+        <button id="org-tab-other" onclick="orgSetView('other')">Lo de…</button>
+      </div>
+      <div class="org-list" id="org-list"></div>
+      <div class="org-actions" id="org-list-actions"></div>
+      <div class="spacer-md"></div>
+      <div class="card" id="org-backup-card" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">Copia de tu progreso 💾</div>
+        <p class="body-text" style="text-align:left;font-size:0.85rem;" id="org-backup-text">Guarda en tu cuenta lo que tienes en esta app (semanas desbloqueadas, ajustes…) por si algún día tienes que reinstalarla.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" style="flex:1;min-width:140px;font-size:0.75rem;" onclick="orgBackupSave()">Guardar copia</button>
+          <button class="btn btn-ghost" style="flex:1;min-width:140px;font-size:0.75rem;" onclick="orgBackupRestore()">Recuperar copia</button>
+        </div>
+        <div class="org-error" id="org-backup-msg" style="color:var(--text-muted);"></div>
+      </div>
+    </div>
+    <div id="org-loading" class="loading-dots"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ===== SCREEN: UN PLAN (exámenes o cronograma) ===== -->
+  <div class="screen" id="screen-plan">
+    <div class="org-top">
+      <button class="btn btn-outline" onclick="goTo('screen-org')">← Planes</button>
+      <div class="org-saving" id="org-saving"></div>
+    </div>
+    <div id="plan-head" style="width:100%;text-align:center;margin-bottom:16px;"></div>
+    <div id="plan-body" style="width:100%;"></div>
+  </div>
+
+  <!-- ===== SCREEN: NUEVO PLAN / PEGAR TABLA ===== -->
+  <div class="screen" id="screen-plan-new">
+    <div class="org-top"><button class="btn btn-outline" onclick="goTo('screen-org')">← Planes</button></div>
+    <div class="section-title" id="plan-new-title">Nuevo plan</div>
+    <div class="spacer-md"></div>
+    <div class="card" id="plan-new-form" style="display:flex;flex-direction:column;gap:14px;"></div>
   </div>
 
   <!-- ===== SCREEN: 31 MUESTRAS ===== -->
@@ -1193,6 +1341,7 @@ function refreshScreen(screenId) {
   if (screenId === 'screen-game') refreshGame();
   if (screenId === 'screen-success') refreshSuccess();
   if (screenId === 'screen-gifts') refreshGifts();
+  if (screenId === 'screen-org') orgOpen();
 }
 
 function refreshMenu() {
@@ -1714,6 +1863,422 @@ window.addEventListener('resize', () => {
   const canvas = document.getElementById('confetti-canvas');
   if (canvas) { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===================== NUESTRO ESPACIO · ORGANIZACIÓN =====================
+// Datos en Supabase (una cuenta compartida). Cada dispositivo recuerda quién
+// lo usa ('orgPersona'); la app solo deja editar los planes de esa persona.
+// La clave "anon" es pública por diseño: sin la contraseña de la cuenta no da
+// acceso a nada (lo garantizan las reglas RLS de la base de datos).
+// NUNCA pongas aquí la clave "service_role".
+const SUPABASE_URL = 'https://kxdldxxfkaokmicyuzlk.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4ZGxkeHhma2Fva21pY3l1emxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTEzMjUsImV4cCI6MjExMjIyNzMyNX0.dNt9ZQZtoLTTc3CnyGaIMEZQywBYtfPiBW_w7Z3drs0';
+
+const ORG_NOMBRES = { carlos: 'Carlos', sanaa: 'Sanaa' };
+let orgSb = null;
+let orgPersona = localStorage.getItem('orgPersona');
+let orgView = 'me';
+let orgPlans = [];
+let orgCurrent = null;
+let orgEditing = false;
+let orgShowPast = false;
+let orgSaveTimer = null;
+let orgRestoreArmed = false;
+
+function orgEsc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function orgOther() { return orgPersona === 'carlos' ? 'sanaa' : 'carlos'; }
+function orgEl(id) { return document.getElementById(id); }
+function orgShow(id, on) { const e = orgEl(id); if (e) e.style.display = on ? 'flex' : 'none'; }
+
+function orgClient() {
+  if (orgSb) return orgSb;
+  if (!window.supabase || SUPABASE_URL.startsWith('PEGA')) return null;
+  orgSb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, storageKey: 'org-auth' } });
+  return orgSb;
+}
+
+async function orgOpen() {
+  ['org-login', 'org-who', 'org-main'].forEach(id => orgShow(id, false));
+  orgShow('org-loading', true);
+  orgEl('org-user').innerHTML = '';
+  const c = orgClient();
+  if (!c) {
+    orgShow('org-loading', false); orgShow('org-login', true);
+    orgEl('org-login-error').textContent = 'Esta sección aún no está conectada a la base de datos.';
+    return;
+  }
+  const { data } = await c.auth.getSession();
+  orgShow('org-loading', false);
+  if (!data || !data.session) { orgShow('org-login', true); return; }
+  if (!orgPersona) { orgShow('org-who', true); return; }
+  orgEl('org-user').innerHTML = `${orgEsc(ORG_NOMBRES[orgPersona])} · <button onclick="orgChangePersona()">cambiar</button> · <button onclick="orgLogout()">salir</button>`;
+  orgShow('org-main', true);
+  await orgLoad();
+  orgRenderList();
+  orgBackupCheck();
+}
+
+async function orgLogin() {
+  const c = orgClient(); if (!c) return;
+  const email = orgEl('org-email').value.trim(), password = orgEl('org-pass').value;
+  const err = orgEl('org-login-error'), btn = orgEl('org-login-btn');
+  err.textContent = ''; btn.disabled = true; btn.textContent = 'Entrando…';
+  const { error } = await c.auth.signInWithPassword({ email, password });
+  btn.disabled = false; btn.textContent = 'Entrar';
+  if (error) { err.textContent = 'El correo o la contraseña no son correctos.'; return; }
+  orgEl('org-pass').value = '';
+  orgOpen();
+}
+async function orgLogout() { const c = orgClient(); if (c) await c.auth.signOut(); orgOpen(); }
+function orgSetPersona(p) { orgPersona = p; localStorage.setItem('orgPersona', p); orgView = 'me'; orgOpen(); }
+function orgChangePersona() { localStorage.removeItem('orgPersona'); orgPersona = null; orgOpen(); }
+
+async function orgLoad() {
+  const { data, error } = await orgClient().from('planes').select('*').order('creado', { ascending: true });
+  if (error) { orgEl('org-list').innerHTML = '<div class="org-empty">No se han podido cargar los planes. Revisa la conexión y vuelve a entrar.</div>'; orgPlans = []; return; }
+  orgPlans = data || [];
+}
+
+// ---------- progreso ----------
+function orgProgress(plan) {
+  let done = 0, total = 0;
+  if (plan.tipo === 'examenes') {
+    (plan.datos.examenes || []).forEach(ex => ex.filas.forEach(f => f.m.forEach(v => { total++; if (v) done++; })));
+  } else {
+    (plan.datos.dias || []).forEach(d => [...d.ob, ...d.av].forEach(i => { total++; if (i.h) done++; }));
+  }
+  return { done, total, pct: total ? Math.round(done / total * 100) : 0 };
+}
+function orgExamProgress(ex) { let d = 0, t = 0; ex.filas.forEach(f => f.m.forEach(v => { t++; if (v) d++; })); return t ? Math.round(d / t * 100) : 0; }
+function orgTodayISO() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
+function orgFmtDay(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); }
+
+function orgCardSub(plan) {
+  const p = orgProgress(plan);
+  if (plan.tipo === 'examenes') return `${(plan.datos.examenes || []).length} exámenes · ${p.done} de ${p.total} casillas`;
+  const today = (plan.datos.dias || []).find(d => d.fecha === orgTodayISO());
+  if (today) { const it = [...today.ob, ...today.av]; return `Hoy: ${it.filter(i => i.h).length} de ${it.length} hechas`; }
+  return `${p.done} de ${p.total} tareas hechas`;
+}
+
+// ---------- lista ----------
+function orgSetView(v) { orgView = v; orgRenderList(); }
+function orgRenderList() {
+  const who = orgView === 'me' ? orgPersona : orgOther();
+  orgEl('org-tab-me').classList.toggle('on', orgView === 'me');
+  orgEl('org-tab-other').classList.toggle('on', orgView === 'other');
+  orgEl('org-tab-other').textContent = 'Lo de ' + ORG_NOMBRES[orgOther()];
+  const list = orgPlans.filter(p => p.persona === who);
+  const box = orgEl('org-list');
+  if (!list.length) {
+    box.innerHTML = orgView === 'me'
+      ? '<div class="org-empty">Todavía no tienes ningún plan.<br>Crea uno con los botones de abajo.</div>'
+      : `<div class="org-empty">${orgEsc(ORG_NOMBRES[who])} todavía no ha creado ningún plan.</div>`;
+  } else {
+    box.innerHTML = list.map(p => {
+      const pr = orgProgress(p);
+      return `<button class="org-card" onclick="orgOpenPlan('${p.id}')">
+        <div class="org-card-top"><span class="org-card-title">${orgEsc(p.titulo)}</span><span class="org-tag">${p.tipo === 'examenes' ? 'Exámenes' : 'Cronograma'}</span></div>
+        <div class="org-card-sub">${orgEsc(orgCardSub(p))}</div>
+        <div class="org-bar ${p.tipo === 'examenes' ? 'warm' : ''}"><div style="width:${pr.pct}%"></div></div>
+      </button>`;
+    }).join('');
+  }
+  const acts = orgEl('org-list-actions');
+  if (orgView === 'me') {
+    acts.innerHTML = `<button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgNewForm('examenes')">+ Exámenes por temas</button>
+      <button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgNewForm('cronograma')">+ Cronograma por días</button>
+      ${list.length ? '' : `<button class="org-link" onclick="orgCreateExample()">Empezar con la plantilla de ejemplo</button>`}`;
+  } else acts.innerHTML = '';
+  orgEl('org-backup-card').style.display = orgView === 'me' ? 'flex' : 'none';
+}
+
+// ---------- crear ----------
+function orgNewForm(tipo, planId) {
+  const f = orgEl('plan-new-form');
+  if (tipo === 'examenes') {
+    orgEl('plan-new-title').textContent = planId ? 'Añadir examen' : 'Nuevo plan de exámenes';
+    f.innerHTML = `${planId ? '' : `<div class="org-field"><label for="nf-titulo">Nombre del plan</label><input class="org-input" id="nf-titulo" placeholder="p. ej. Enero"></div>`}
+      <div class="org-field"><label for="nf-examen">Asignatura o examen</label><input class="org-input" id="nf-examen" placeholder="p. ej. Inorgánica"></div>
+      <div class="org-field"><label for="nf-nota">Nota (opcional)</label><input class="org-input" id="nf-nota" placeholder="p. ej. 60 % · mínimo 5"></div>
+      <div class="org-field"><label for="nf-cols">Columnas, separadas por comas</label><input class="org-input" id="nf-cols" value="Teoría, Práctica"></div>
+      <div style="display:flex;gap:10px;"><div class="org-field"><label for="nf-desde">Desde el tema</label><input class="org-input" id="nf-desde" type="number" inputmode="numeric" value="1" min="0"></div>
+      <div class="org-field"><label for="nf-hasta">Hasta el tema</label><input class="org-input" id="nf-hasta" type="number" inputmode="numeric" value="9" min="0"></div></div>
+      <div class="org-field"><label for="nf-extra">Filas extra, separadas por comas</label><input class="org-input" id="nf-extra" value="Exámenes"></div>
+      <div class="org-error" id="nf-error"></div>
+      <button class="btn btn-warm" onclick="orgCreateExam(${planId ? `'${planId}'` : 'null'})">${planId ? 'Añadir' : 'Crear'}</button>`;
+  } else {
+    orgEl('plan-new-title').textContent = planId ? 'Pegar días' : 'Nuevo cronograma';
+    f.innerHTML = `${planId ? '' : `<div class="org-field"><label for="nf-titulo">Nombre del cronograma</label><input class="org-input" id="nf-titulo" placeholder="p. ej. Diciembre"></div>`}
+      <div class="org-field"><label for="nf-tabla">Pega una tabla (opcional)</label><textarea class="org-input" id="nf-tabla" placeholder="Día [tab] Obligaciones [tab] Trabajo para avanzar&#10;Mié 2/12 [tab] Entrega · Partido [tab] Leer · Escribir"></textarea></div>
+      <p class="body-text" style="text-align:left;font-size:0.78rem;">Una línea por día: la fecha, lo que tienes que hacer ese día y lo que vas avanzando, separados por tabuladores (como al copiar de una hoja de cálculo o de una tabla). Dentro de cada columna, separa las tareas con « · ». Si lo dejas vacío, empiezas con el día de hoy.</p>
+      <div class="org-error" id="nf-error"></div>
+      <button class="btn btn-primary" onclick="orgCreateCrono(${planId ? `'${planId}'` : 'null'})">${planId ? 'Añadir días' : 'Crear'}</button>`;
+  }
+  goTo('screen-plan-new');
+}
+
+function orgExamFrom(nombre, nota, cols, desde, hasta, extras) {
+  const columnas = cols.split(',').map(s => s.trim()).filter(Boolean);
+  if (!columnas.length) columnas.push('Hecho');
+  const filas = [];
+  for (let n = desde; n <= hasta; n++) filas.push({ nombre: 'Tema ' + n, m: columnas.map(() => false) });
+  extras.split(',').map(s => s.trim()).filter(Boolean).forEach(x => filas.push({ nombre: x, m: columnas.map(() => false) }));
+  return { titulo: nombre, nota, columnas, filas };
+}
+
+async function orgInsert(tipo, titulo, datos) {
+  const { data, error } = await orgClient().from('planes').insert({ persona: orgPersona, tipo, titulo, datos }).select().single();
+  if (error) throw error;
+  orgPlans.push(data);
+  return data;
+}
+
+async function orgCreateExam(planId) {
+  const err = orgEl('nf-error'); err.textContent = '';
+  const nombre = orgEl('nf-examen').value.trim();
+  const desde = parseInt(orgEl('nf-desde').value, 10), hasta = parseInt(orgEl('nf-hasta').value, 10);
+  if (!nombre) { err.textContent = 'Escribe el nombre del examen.'; return; }
+  if (isNaN(desde) || isNaN(hasta) || hasta < desde || hasta - desde > 60) { err.textContent = 'Revisa los números de los temas.'; return; }
+  const ex = orgExamFrom(nombre, orgEl('nf-nota').value.trim(), orgEl('nf-cols').value, desde, hasta, orgEl('nf-extra').value);
+  try {
+    if (planId) { const p = orgPlans.find(x => x.id === planId); p.datos.examenes.push(ex); orgCurrent = p; orgQueueSave(); orgRenderPlan(); goTo('screen-plan'); }
+    else { const titulo = orgEl('nf-titulo').value.trim() || nombre; const p = await orgInsert('examenes', titulo, { examenes: [ex] }); orgOpenPlan(p.id); }
+  } catch (e) { err.textContent = 'No se ha podido guardar. Revisa la conexión.'; }
+}
+
+function orgParseTable(txt) {
+  const now = new Date(), dias = [];
+  txt.split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    let cells = line.includes('\t') ? line.split('\t') : line.split('|').filter((c, i, a) => !(i === 0 && !c.trim()) && !(i === a.length - 1 && !c.trim()));
+    cells = cells.map(c => c.trim());
+    const m = (cells[0] || '').match(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?/);
+    if (!m) return;
+    const d = +m[1], mo = +m[2];
+    let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : now.getFullYear();
+    if (!m[3] && mo - 1 < now.getMonth() - 6) y++;
+    if (!m[3] && mo - 1 > now.getMonth() + 6) y--;
+    const items = c => (c || '').split(/\s+·\s+/).map(s => s.trim()).filter(s => s && !/^[—–-]+$/.test(s)).map(t => ({ t, h: false }));
+    dias.push({ fecha: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`, ob: items(cells[1]), av: items(cells[2]) });
+  });
+  return dias;
+}
+
+async function orgCreateCrono(planId) {
+  const err = orgEl('nf-error'); err.textContent = '';
+  const txt = orgEl('nf-tabla').value;
+  let dias = txt.trim() ? orgParseTable(txt) : [];
+  if (txt.trim() && !dias.length) { err.textContent = 'No he encontrado ninguna fecha. Cada línea tiene que empezar por una fecha como 2/12.'; return; }
+  if (!dias.length) dias = [{ fecha: orgTodayISO(), ob: [], av: [] }];
+  try {
+    if (planId) {
+      const p = orgPlans.find(x => x.id === planId);
+      dias.forEach(nd => { const ex = p.datos.dias.find(d => d.fecha === nd.fecha); if (ex) { ex.ob.push(...nd.ob); ex.av.push(...nd.av); } else p.datos.dias.push(nd); });
+      p.datos.dias.sort((a, b) => a.fecha.localeCompare(b.fecha));
+      orgCurrent = p; orgQueueSave(); orgRenderPlan(); goTo('screen-plan');
+    } else {
+      dias.sort((a, b) => a.fecha.localeCompare(b.fecha));
+      const p = await orgInsert('cronograma', orgEl('nf-titulo').value.trim() || 'Cronograma', { dias });
+      orgOpenPlan(p.id);
+    }
+  } catch (e) { err.textContent = 'No se ha podido guardar. Revisa la conexión.'; }
+}
+
+// Plantillas de ejemplo (a partir de los cronogramas reales de cada uno)
+async function orgCreateExample() {
+  try {
+    if (orgPersona === 'sanaa') {
+      await orgInsert('examenes', 'Enero', { examenes: [
+        orgExamFrom('Inorgánica', '60 % · ⑤', 'Teoría, Práctica', 1, 9, 'Exámenes, PDF'),
+        orgExamFrom('IRQ', '60 % · 40 % teoría ③ · 60 % PC ③', 'Teoría, Ejercicios', 1, 15, 'Exámenes'),
+        orgExamFrom('Energía', '60 % · ⑤', 'Teoría, Práctica', 1, 9, 'Exámenes'),
+        orgExamFrom('Eléctrica', 'Parcial 2: 42,5 % ⑤ · Examen de laboratorio: 15 % ⑤', 'Teoría, Práctica', 4, 7, 'Examen de laboratorio, Exámenes')
+      ] });
+    } else {
+      await orgInsert('cronograma', 'Diciembre', { dias: orgParseTable(ORG_EJEMPLO_CARLOS) });
+    }
+    orgRenderList();
+  } catch (e) { orgEl('org-list').insertAdjacentHTML('beforeend', '<div class="org-error">No se ha podido crear la plantilla. Revisa la conexión.</div>'); }
+}
+const ORG_EJEMPLO_CARLOS = [
+  'Mié 2/12\tMTISC · Partido Políticas–Derecho (observación) · Pedir la tutoría del museo a Mireia o Laura\tRugby: fotovoz, diapositivas, ensayo · Biblioteca: recoger Evans-Pritchard (cap. IV) y González Echevarría · Pedir a Evaluna o David que revisen las citas en la grabación',
+  'Jue 3/12\tAS: PRESENTACIÓN DEL RUGBY · Reflexión del bloque 3b\tEnterarse de qué es exactamente la síntesis 2 · Descanso',
+  'Vie 4/12\tBanda La Estrella (noche)\tSíntesis 2: enunciado, plan y material de Zugarramurdi · AG: pregunta 1',
+  'Sáb 5/12\t—\tSíntesis 2: redacción · AG: pregunta 2',
+  'Dom 6/12\t—\tSíntesis 2: borrador completo · AG: pregunta 3',
+  'Lun 7/12\tSÍNTESIS 2 (23:59)\tRevisar y entregar la síntesis',
+  'Mar 8/12\tFestivo nacional · ¿Banda a las 19:00?\tMuseo: relectura con la lista de revisión e integración de Evans-Pritchard y González Echevarría · AG: preguntas 4 y 5',
+  'Mié 9/12\tTutoría del museo (objetivo: el 9 o el 10)\tMuseo: conclusiones y bibliografía · AG: pregunta 6',
+  'Jue 10/12\t(Tutoría, si no fue el 9)\tMuseo: corchetes y citas de la grabación · AG: preguntas 7 y 8',
+  'Vie 11/12\tBanda La Estrella\tMuseo: versión casi final para Evaluna y David · AG: pregunta 9',
+  'Sáb 12/12\t—\tAG: preguntas 10 y 11',
+  'Dom 13/12\t—\tMuseo: cambios tras la tutoría y revisión final · AG: pregunta 12',
+  'Lun 14/12\tMUSEO (23:59)\tFormato final y entrega · AG: pregunta 13',
+  'Mar 15/12\tRespuesta del congreso ASAEE · Banda (19:00)\tAG: pregunta 14 y repaso general',
+  'Mié 16/12\tEXAMEN DE AG\t—'
+].join('\n');
+
+// ---------- un plan ----------
+function orgOpenPlan(id) { orgCurrent = orgPlans.find(p => p.id === id); orgEditing = false; orgShowPast = false; orgEl('org-saving').textContent = ''; orgRenderPlan(); goTo('screen-plan'); }
+function orgMine() { return orgCurrent && orgCurrent.persona === orgPersona; }
+function orgToggleEdit() { orgEditing = !orgEditing; orgRenderPlan(); }
+
+function orgRenderPlan() {
+  const p = orgCurrent; if (!p) return;
+  const mine = orgMine(), pr = orgProgress(p);
+  orgEl('plan-head').innerHTML = `
+    ${mine ? '' : `<div class="org-tag" style="margin-bottom:6px;">De ${orgEsc(ORG_NOMBRES[p.persona])} · solo lectura</div>`}
+    ${orgEditing ? `<input class="org-input" style="text-align:center;font-family:var(--font-display);font-weight:700;" value="${orgEsc(p.titulo)}" oninput="orgCurrent.titulo=this.value;orgQueueSave()" aria-label="Nombre del plan">`
+                 : `<div class="section-title">${orgEsc(p.titulo)}</div>`}
+    <div class="progress-counter"><div class="progress-numbers"><span class="num-done">${pr.pct}</span><span class="num-total">%</span></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pr.pct}%"></div></div></div>
+    ${mine ? `<div class="org-actions" style="margin-top:8px;"><button class="btn btn-outline" onclick="orgToggleEdit()">${orgEditing ? 'Listo ✓' : 'Editar ✏️'}</button>
+      ${orgEditing ? `<button class="btn btn-outline" style="color:var(--rose);" id="org-del-plan" onclick="orgDeletePlan()">Borrar plan</button>` : ''}</div>` : ''}`;
+  orgEl('plan-body').innerHTML = p.tipo === 'examenes' ? orgRenderExams(p, mine) : orgRenderCrono(p, mine);
+}
+
+function orgRenderExams(p, mine) {
+  const E = orgEditing;
+  const html = p.datos.examenes.map((ex, ei) => `
+    <div class="exam">
+      <div class="exam-head">
+        <div style="flex:1;min-width:0;">
+          ${E ? `<input class="org-input" value="${orgEsc(ex.titulo)}" oninput="orgCurrent.datos.examenes[${ei}].titulo=this.value;orgQueueSave()" aria-label="Nombre del examen">
+                 <input class="org-input" style="margin-top:6px;font-size:14px;" placeholder="Nota (opcional)" value="${orgEsc(ex.nota)}" oninput="orgCurrent.datos.examenes[${ei}].nota=this.value;orgQueueSave()" aria-label="Nota">`
+              : `<div class="exam-title">${orgEsc(ex.titulo)}</div>${ex.nota ? `<span class="exam-note">${orgEsc(ex.nota)}</span>` : ''}`}
+        </div>
+        <div class="exam-pct">${orgExamProgress(ex)}%</div>
+      </div>
+      <table class="exam-table">
+        <thead><tr><th>Tema</th>${ex.columnas.map((c, ci) => `<th>${E ? `<input class="org-input" style="padding:6px;font-size:12px;text-align:center;" value="${orgEsc(c)}" oninput="orgCurrent.datos.examenes[${ei}].columnas[${ci}]=this.value;orgQueueSave()" aria-label="Columna">` : orgEsc(c)}</th>`).join('')}${E ? '<th></th>' : ''}</tr></thead>
+        <tbody>${ex.filas.map((f, ri) => `<tr>
+          <td>${E ? `<input class="org-input" style="padding:8px;font-size:14px;" value="${orgEsc(f.nombre)}" oninput="orgCurrent.datos.examenes[${ei}].filas[${ri}].nombre=this.value;orgQueueSave()" aria-label="Fila">` : orgEsc(f.nombre)}</td>
+          ${f.m.map((v, ci) => `<td><button class="chk ${v ? 'on' : ''}" ${mine ? `onclick="orgToggleCell(${ei},${ri},${ci})"` : 'disabled'} aria-label="${orgEsc(f.nombre)} · ${orgEsc(ex.columnas[ci])}: ${v ? 'hecho' : 'pendiente'}">${v ? '✓' : ''}</button></td>`).join('')}
+          ${E ? `<td><button class="item-x" onclick="orgDelRow(${ei},${ri})" aria-label="Quitar fila">✕</button></td>` : ''}
+        </tr>`).join('')}</tbody>
+      </table>
+      ${E ? `<div class="org-actions" style="justify-content:flex-start;">
+        <button class="btn btn-outline" style="font-size:0.7rem;" onclick="orgAddRow(${ei})">+ Fila</button>
+        <button class="btn btn-outline" style="font-size:0.7rem;" onclick="orgAddCol(${ei})">+ Columna</button>
+        ${ex.columnas.length > 1 ? `<button class="btn btn-outline" style="font-size:0.7rem;" onclick="orgDelCol(${ei})">− Última columna</button>` : ''}
+        <button class="btn btn-outline" style="font-size:0.7rem;color:var(--rose);" onclick="orgDelExam(${ei})">Quitar examen</button></div>` : ''}
+    </div>`).join('');
+  return html + (mine ? `<div class="org-actions"><button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgNewForm('examenes','${p.id}')">+ Añadir examen</button></div>` : '');
+}
+
+function orgIsBig(t) { const w = t.split(/[\s:(]/)[0]; return w.length >= 3 && /[A-ZÁÉÍÓÚÑ]/.test(w) && w === w.toUpperCase(); }
+
+function orgRenderCrono(p, mine) {
+  const today = orgTodayISO(), E = orgEditing;
+  const dias = p.datos.dias.map((d, di) => ({ d, di }));
+  const past = dias.filter(x => x.d.fecha < today);
+  const shown = orgShowPast || E ? dias : dias.filter(x => x.d.fecha >= today);
+  const col = (d, di, key) => {
+    const items = d[key];
+    const list = items.length ? items.map((it, ii) => `
+      <div class="item ${it.h ? 'done' : ''} ${orgIsBig(it.t) ? 'big' : ''}">
+        <button class="chk small ${it.h ? 'on' : ''}" ${mine ? `onclick="orgToggleItem(${di},'${key}',${ii})"` : 'disabled'} aria-label="${it.h ? 'Hecho' : 'Pendiente'}: ${orgEsc(it.t)}">${it.h ? '✓' : ''}</button>
+        <span class="item-text">${orgEsc(it.t)}</span>
+        ${E ? `<button class="item-x" onclick="orgDelItem(${di},'${key}',${ii})" aria-label="Quitar">✕</button>` : ''}
+      </div>`).join('') : '<div class="empty-col">—</div>';
+    const add = E ? `<div class="item-add"><input class="org-input" id="add-${di}-${key}" placeholder="Añadir…" onkeydown="if(event.key==='Enter')orgAddItem(${di},'${key}')" aria-label="Nueva tarea"><button onclick="orgAddItem(${di},'${key}')" aria-label="Añadir">+</button></div>` : '';
+    return list + add;
+  };
+  let html = '';
+  if (past.length && !E) html += `<div style="text-align:center;"><button class="org-link" onclick="orgShowPast=!orgShowPast;orgRenderPlan()">${orgShowPast ? 'Ocultar' : 'Ver'} ${past.length} ${past.length === 1 ? 'día pasado' : 'días pasados'}</button></div>`;
+  html += shown.map(({ d, di }) => `
+    <div class="day ${d.fecha === today ? 'today' : ''} ${d.fecha < today ? 'past' : ''}" ${d.fecha === today ? 'id="org-today"' : ''}>
+      <div class="day-head">
+        ${E ? `<input class="org-input" type="date" style="max-width:190px;padding:8px;" value="${d.fecha}" onchange="orgSetDate(${di},this.value)" aria-label="Fecha">` : `<span class="day-date">${orgEsc(orgFmtDay(d.fecha))}</span>`}
+        ${d.fecha === today ? '<span class="day-badge">Hoy</span>' : ''}
+        ${E ? `<button class="item-x" onclick="orgDelDay(${di})" aria-label="Quitar día">✕ día</button>` : ''}
+      </div>
+      <div class="day-cols">
+        <div><div class="day-col-label ob">Obligaciones</div>${col(d, di, 'ob')}</div>
+        <div><div class="day-col-label av">Para avanzar</div>${col(d, di, 'av')}</div>
+      </div>
+    </div>`).join('');
+  if (!shown.length) html += '<div class="org-empty">No quedan días por delante en este cronograma.</div>';
+  if (mine) html += `<div class="org-actions"><button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgAddDay()">+ Añadir día</button><button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgNewForm('cronograma','${p.id}')">Pegar tabla</button></div>`;
+  setTimeout(() => { const t = orgEl('org-today'); if (t && !E) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
+  return html;
+}
+
+// ---------- ediciones ----------
+function orgToggleCell(ei, ri, ci) { if (!orgMine()) return; const f = orgCurrent.datos.examenes[ei].filas[ri]; f.m[ci] = !f.m[ci]; orgQueueSave(); orgRenderPlan(); }
+function orgAddRow(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.filas.push({ nombre: 'Nueva fila', m: ex.columnas.map(() => false) }); orgQueueSave(); orgRenderPlan(); }
+function orgDelRow(ei, ri) { orgCurrent.datos.examenes[ei].filas.splice(ri, 1); orgQueueSave(); orgRenderPlan(); }
+function orgAddCol(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.columnas.push('Nueva'); ex.filas.forEach(f => f.m.push(false)); orgQueueSave(); orgRenderPlan(); }
+function orgDelCol(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.columnas.pop(); ex.filas.forEach(f => f.m.pop()); orgQueueSave(); orgRenderPlan(); }
+function orgDelExam(ei) { orgCurrent.datos.examenes.splice(ei, 1); orgQueueSave(); orgRenderPlan(); }
+function orgToggleItem(di, key, ii) { if (!orgMine()) return; const it = orgCurrent.datos.dias[di][key][ii]; it.h = !it.h; orgQueueSave(); orgRenderPlan(); }
+function orgDelItem(di, key, ii) { orgCurrent.datos.dias[di][key].splice(ii, 1); orgQueueSave(); orgRenderPlan(); }
+function orgAddItem(di, key) { const inp = orgEl(`add-${di}-${key}`); const t = inp.value.trim(); if (!t) return; orgCurrent.datos.dias[di][key].push({ t, h: false }); orgQueueSave(); orgRenderPlan(); setTimeout(() => { const n = orgEl(`add-${di}-${key}`); if (n) n.focus(); }, 50); }
+function orgSetDate(di, v) { if (!v) return; orgCurrent.datos.dias[di].fecha = v; orgCurrent.datos.dias.sort((a, b) => a.fecha.localeCompare(b.fecha)); orgQueueSave(); orgRenderPlan(); }
+function orgDelDay(di) { orgCurrent.datos.dias.splice(di, 1); orgQueueSave(); orgRenderPlan(); }
+function orgAddDay() {
+  const dias = orgCurrent.datos.dias;
+  let fecha = orgTodayISO();
+  if (dias.length) { const [y, m, d] = dias[dias.length - 1].fecha.split('-').map(Number); const n = new Date(y, m - 1, d + 1); fecha = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
+  dias.push({ fecha, ob: [], av: [] }); dias.sort((a, b) => a.fecha.localeCompare(b.fecha));
+  orgEditing = true; orgQueueSave(); orgRenderPlan();
+}
+let orgDelArmed = false;
+async function orgDeletePlan() {
+  const btn = orgEl('org-del-plan');
+  if (!orgDelArmed) { orgDelArmed = true; btn.textContent = 'Pulsa otra vez para borrarlo'; setTimeout(() => { orgDelArmed = false; if (btn) btn.textContent = 'Borrar plan'; }, 3000); return; }
+  orgDelArmed = false;
+  const { error } = await orgClient().from('planes').delete().eq('id', orgCurrent.id);
+  if (error) { orgEl('org-saving').textContent = 'No se ha podido borrar'; return; }
+  orgPlans = orgPlans.filter(p => p.id !== orgCurrent.id); orgCurrent = null; goTo('screen-org');
+}
+
+function orgQueueSave() {
+  if (!orgMine()) return;
+  orgEl('org-saving').textContent = 'Guardando…';
+  clearTimeout(orgSaveTimer);
+  const p = orgCurrent;
+  orgSaveTimer = setTimeout(async () => {
+    const { error } = await orgClient().from('planes').update({ titulo: p.titulo, datos: p.datos }).eq('id', p.id);
+    orgEl('org-saving').textContent = error ? 'No se ha guardado: revisa la conexión' : 'Guardado ✓';
+  }, 700);
+}
+
+// ---------- copia del progreso de la app (para reinstalar sin perder nada) ----------
+function orgLocalSnapshot() {
+  const out = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k.startsWith('org-') && k !== 'orgPersona') out[k] = localStorage.getItem(k); }
+  return out;
+}
+function orgHasProgress() { return localStorage.getItem('giftsUnlocked') === 'true' || Object.keys(localStorage).some(k => k.startsWith('week-pw-')); }
+
+async function orgBackupCheck() {
+  const msg = orgEl('org-backup-msg'); msg.textContent = '';
+  const { data } = await orgClient().from('copias').select('actualizado').eq('persona', orgPersona).maybeSingle();
+  // Guardado automático: solo si esta app tiene progreso (así nunca se pisa una copia buena con una app recién instalada y vacía)
+  if (orgHasProgress()) { await orgBackupSave(true); return; }
+  if (data) msg.textContent = `Hay una copia guardada el ${new Date(data.actualizado).toLocaleString('es-ES')}. Si acabas de reinstalar la app, pulsa «Recuperar copia».`;
+}
+async function orgBackupSave(auto) {
+  const msg = orgEl('org-backup-msg');
+  if (!orgHasProgress() && auto !== true) { msg.textContent = 'Esta app todavía no tiene progreso que guardar. Si acabas de reinstalarla, pulsa «Recuperar copia».'; return; }
+  const { error } = await orgClient().from('copias').upsert({ persona: orgPersona, datos: orgLocalSnapshot(), actualizado: new Date().toISOString() });
+  msg.textContent = error ? 'No se ha podido guardar la copia. Revisa la conexión.' : `Copia guardada ✓ (${new Date().toLocaleString('es-ES')})`;
+}
+async function orgBackupRestore() {
+  const msg = orgEl('org-backup-msg');
+  if (!orgRestoreArmed) { orgRestoreArmed = true; msg.textContent = 'Esto sustituye el progreso de esta app por el de la copia. Pulsa otra vez «Recuperar copia» para confirmarlo.'; setTimeout(() => orgRestoreArmed = false, 6000); return; }
+  orgRestoreArmed = false;
+  const { data, error } = await orgClient().from('copias').select('datos').eq('persona', orgPersona).maybeSingle();
+  if (error || !data) { msg.textContent = 'No hay ninguna copia guardada.'; return; }
+  Object.entries(data.datos).forEach(([k, v]) => localStorage.setItem(k, v));
+  sessionStorage.setItem('appUnlockedSession', 'true');
+  msg.textContent = 'Progreso recuperado ✓ Recargando…';
+  setTimeout(() => location.reload(), 1200);
+}
 </script>
 
 </body></html>
