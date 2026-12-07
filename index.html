@@ -325,6 +325,7 @@
   .cal-weekend button { border: 1px dashed var(--border); background: none; color: var(--text-muted); border-radius: 99px; padding: 6px 12px; font-family: var(--font-body); font-size: 0.72rem; cursor: pointer; min-height: 34px; }
   .cal-weekend button.has { color: var(--text-light); border-style: solid; }
   @media (min-width: 600px) { .cal-wk { min-height: 240px; } .cal-it { font-size: 0.76rem; } }
+  body.org-quiet .bg-orb { animation-play-state: paused; }
   .hub-soon { width: 100%; border-radius: var(--radius-lg); padding: 20px 22px; border: 1.5px dashed var(--border); color: var(--text-muted); font-size: 0.85rem; margin-top: 14px; text-align: center; }
 </style>
 </head>
@@ -1404,6 +1405,7 @@ function refreshScreen(screenId) {
   if (screenId === 'screen-success') refreshSuccess();
   if (screenId === 'screen-gifts') refreshGifts();
   if (screenId === 'screen-org') orgOpen();
+  if (typeof orgQuiet === 'function') orgQuiet(screenId);
 }
 
 function refreshMenu() {
@@ -1952,6 +1954,7 @@ let orgMode = 'planes';
 let orgCalMonth = null;
 let orgCalSel = null;
 let orgCalFilter = 'me';
+let orgScrollToday = false;
 let orgCalView = localStorage.getItem('orgCalView') || 'mes';
 let orgCalWeek = null;
 
@@ -2022,7 +2025,16 @@ function orgProgress(plan) {
 }
 function orgExamProgress(ex) { let d = 0, t = 0; ex.filas.forEach(f => f.m.forEach(v => { t++; if (v) d++; })); return t ? Math.round(d / t * 100) : 0; }
 function orgTodayISO() { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
-function orgFmtDay(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); }
+const ORG_FMT = {
+  dia: new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }),
+  mes: new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }),
+  sem: new Intl.DateTimeFormat('es-ES', { weekday: 'short' }),
+  semDia: new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric' }),
+  mesCorto: new Intl.DateTimeFormat('es-ES', { month: 'short' }),
+  mesCortoAnio: new Intl.DateTimeFormat('es-ES', { month: 'short', year: 'numeric' })
+};
+const orgFmtCache = {};
+function orgFmtDay(iso) { if (!orgFmtCache[iso]) { const [y, m, d] = iso.split('-').map(Number); orgFmtCache[iso] = ORG_FMT.dia.format(new Date(y, m - 1, d)); } return orgFmtCache[iso]; }
 
 function orgCardSub(plan) {
   const p = orgProgress(plan);
@@ -2194,7 +2206,7 @@ const ORG_EJEMPLO_CARLOS = [
 ].join('\n');
 
 // ---------- un plan ----------
-function orgOpenPlan(id) { orgCurrent = orgPlans.find(p => p.id === id); orgEditing = false; orgShowPast = false; orgEl('org-saving').textContent = ''; orgRenderPlan(); goTo('screen-plan'); }
+function orgOpenPlan(id) { orgCurrent = orgPlans.find(p => p.id === id); orgScrollToday = true; orgEditing = false; orgShowPast = false; orgEl('org-saving').textContent = ''; orgRenderPlan(); goTo('screen-plan'); }
 function orgMine() { return orgCurrent && orgCurrent.persona === orgPersona; }
 function orgToggleEdit() { orgEditing = !orgEditing; if (!orgEditing && orgCurrent && orgCurrent.tipo === 'cronograma') orgCurrent.datos.dias.sort((a, b) => a.fecha.localeCompare(b.fecha)); orgRenderPlan(); }
 
@@ -2223,13 +2235,13 @@ function orgRenderExams(p, mine) {
                  <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:0.75rem;color:var(--text-muted);">Fecha <input class="org-input" type="date" style="font-size:14px;padding:8px;" value="${orgEsc(ex.fecha || '')}" onchange="orgSetExamDate(${ei},this.value)"></label>`
               : `<div class="exam-title">${orgEsc(ex.titulo)}</div>${ex.nota ? `<span class="exam-note">${orgEsc(ex.nota)}</span>` : ''}${orgExamDateChip(ex)}`}
         </div>
-        <div class="exam-pct">${orgExamProgress(ex)}%</div>
+        <div class="exam-pct" id="exam-pct-${ei}">${orgExamProgress(ex)}%</div>
       </div>
       <table class="exam-table">
         <thead><tr><th>Tema</th>${ex.columnas.map((c, ci) => `<th>${E ? `<input class="org-input" style="padding:6px;font-size:12px;text-align:center;" value="${orgEsc(c)}" oninput="orgCurrent.datos.examenes[${ei}].columnas[${ci}]=this.value;orgQueueSave()" aria-label="Columna">` : orgEsc(c)}</th>`).join('')}${E ? '<th></th>' : ''}</tr></thead>
         <tbody>${ex.filas.map((f, ri) => `<tr>
           <td>${E ? `<input class="org-input" style="padding:8px;font-size:14px;" value="${orgEsc(f.nombre)}" oninput="orgCurrent.datos.examenes[${ei}].filas[${ri}].nombre=this.value;orgQueueSave()" aria-label="Fila">` : orgEsc(f.nombre)}</td>
-          ${f.m.map((v, ci) => `<td><button class="chk ${v ? 'on' : ''}" ${mine ? `onclick="orgToggleCell(${ei},${ri},${ci})"` : 'disabled'} aria-label="${orgEsc(f.nombre)} · ${orgEsc(ex.columnas[ci])}: ${v ? 'hecho' : 'pendiente'}">${v ? '✓' : ''}</button></td>`).join('')}
+          ${f.m.map((v, ci) => `<td><button class="chk ${v ? 'on' : ''}" ${mine ? `onclick="orgToggleCell(${ei},${ri},${ci},this)"` : 'disabled'} aria-label="${orgEsc(f.nombre)} · ${orgEsc(ex.columnas[ci])}: ${v ? 'hecho' : 'pendiente'}">${v ? '✓' : ''}</button></td>`).join('')}
           ${E ? `<td><button class="item-x" onclick="orgDelRow(${ei},${ri})" aria-label="Quitar fila">✕</button></td>` : ''}
         </tr>`).join('')}</tbody>
       </table>
@@ -2253,7 +2265,7 @@ function orgRenderCrono(p, mine) {
     const items = d[key];
     const list = items.length ? items.map((it, ii) => `
       <div class="item ${it.h ? 'done' : ''} ${orgIsBig(it.t) ? 'big' : ''}">
-        <button class="chk small ${it.h ? 'on' : ''}" ${mine ? `onclick="orgToggleItem(${di},'${key}',${ii})"` : 'disabled'} aria-label="${it.h ? 'Hecho' : 'Pendiente'}: ${orgEsc(it.t)}">${it.h ? '✓' : ''}</button>
+        <button class="chk small ${it.h ? 'on' : ''}" ${mine ? `onclick="orgToggleItem(${di},'${key}',${ii},this)"` : 'disabled'} aria-label="${it.h ? 'Hecho' : 'Pendiente'}: ${orgEsc(it.t)}">${it.h ? '✓' : ''}</button>
         <span class="item-text">${orgEsc(it.t)}</span>
         ${E ? `<button class="item-x" onclick="orgDelItem(${di},'${key}',${ii})" aria-label="Quitar">✕</button>` : ''}
       </div>`).join('') : '<div class="empty-col">—</div>';
@@ -2276,18 +2288,37 @@ function orgRenderCrono(p, mine) {
     </div>`).join('');
   if (!shown.length) html += '<div class="org-empty">No quedan días por delante en este cronograma.</div>';
   if (mine) html += `<div class="org-actions"><button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgAddDay()">+ Añadir día</button><button class="btn btn-ghost" style="font-size:0.75rem;" onclick="orgNewForm('cronograma','${p.id}')">Pegar tabla</button></div>`;
-  setTimeout(() => { const t = orgEl('org-today'); if (t && !E) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
+  if (orgScrollToday && !E) { orgScrollToday = false; setTimeout(() => { const t = orgEl('org-today'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350); }
   return html;
 }
 
 // ---------- ediciones ----------
-function orgToggleCell(ei, ri, ci) { if (!orgMine()) return; const f = orgCurrent.datos.examenes[ei].filas[ri]; f.m[ci] = !f.m[ci]; orgQueueSave(); orgRenderPlan(); }
+function orgPaintHead() {
+  const pr = orgProgress(orgCurrent), h = orgEl('plan-head');
+  const n = h.querySelector('.num-done'), b = h.querySelector('.progress-bar-fill');
+  if (n) n.textContent = pr.pct; if (b) b.style.width = pr.pct + '%';
+}
+function orgPaintChk(btn, v) { btn.classList.toggle('on', v); btn.textContent = v ? '✓' : ''; btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/(hecho|pendiente)$/, v ? 'hecho' : 'pendiente').replace(/^(Hecho|Pendiente)/, v ? 'Hecho' : 'Pendiente')); }
+function orgToggleCell(ei, ri, ci, btn) {
+  if (!orgMine()) return;
+  const f = orgCurrent.datos.examenes[ei].filas[ri]; f.m[ci] = !f.m[ci]; orgQueueSave();
+  if (!btn) { orgRenderPlan(); return; }
+  orgPaintChk(btn, f.m[ci]);
+  const pe = orgEl('exam-pct-' + ei); if (pe) pe.textContent = orgExamProgress(orgCurrent.datos.examenes[ei]) + '%';
+  orgPaintHead();
+}
 function orgAddRow(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.filas.push({ nombre: 'Nueva fila', m: ex.columnas.map(() => false) }); orgQueueSave(); orgRenderPlan(); }
 function orgDelRow(ei, ri) { orgCurrent.datos.examenes[ei].filas.splice(ri, 1); orgQueueSave(); orgRenderPlan(); }
 function orgAddCol(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.columnas.push('Nueva'); ex.filas.forEach(f => f.m.push(false)); orgQueueSave(); orgRenderPlan(); }
 function orgDelCol(ei) { const ex = orgCurrent.datos.examenes[ei]; ex.columnas.pop(); ex.filas.forEach(f => f.m.pop()); orgQueueSave(); orgRenderPlan(); }
 function orgDelExam(ei) { orgCurrent.datos.examenes.splice(ei, 1); orgQueueSave(); orgRenderPlan(); }
-function orgToggleItem(di, key, ii) { if (!orgMine()) return; const it = orgCurrent.datos.dias[di][key][ii]; it.h = !it.h; orgQueueSave(); orgRenderPlan(); }
+function orgToggleItem(di, key, ii, btn) {
+  if (!orgMine()) return;
+  const it = orgCurrent.datos.dias[di][key][ii]; it.h = !it.h; orgQueueSave();
+  if (!btn) { orgRenderPlan(); return; }
+  orgPaintChk(btn, it.h); btn.closest('.item').classList.toggle('done', it.h);
+  orgPaintHead();
+}
 function orgDelItem(di, key, ii) { orgCurrent.datos.dias[di][key].splice(ii, 1); orgQueueSave(); orgRenderPlan(); }
 function orgAddItem(di, key) { const inp = orgEl(`add-${di}-${key}`); const t = inp.value.trim(); if (!t) return; orgCurrent.datos.dias[di][key].push({ t, h: false }); orgQueueSave(); orgRenderPlan(); setTimeout(() => { const n = orgEl(`add-${di}-${key}`); if (n) n.focus(); }, 50); }
 function orgSetDate(di, v) { if (!v) return; orgCurrent.datos.dias[di].fecha = v; orgQueueSave(); }
@@ -2353,6 +2384,14 @@ async function orgBackupRestore() {
   setTimeout(() => location.reload(), 1200);
 }
 
+// En Organización el fondo se queda quieto (se sigue viendo): así la app responde más rápido
+function orgQuiet(id) {
+  const q = ['screen-org', 'screen-plan', 'screen-plan-new'].includes(id);
+  document.body.classList.toggle('org-quiet', q);
+  const w = document.querySelector('.bg-wave');
+  try { if (w && w.pauseAnimations) { q ? w.pauseAnimations() : w.unpauseAnimations(); } } catch (e) {}
+}
+
 // ---------- fechas de examen ----------
 function orgDaysUntil(iso) { const [y, m, d] = iso.split('-').map(Number); const t = new Date(); return Math.round((new Date(y, m - 1, d) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000); }
 function orgDaysText(iso) { const n = orgDaysUntil(iso); return n === 0 ? 'hoy' : n === 1 ? 'mañana' : n > 1 ? `en ${n} días` : n === -1 ? 'ayer' : `hace ${-n} días`; }
@@ -2404,7 +2443,13 @@ function orgCalMove(n) {
   else orgCalMonth = new Date(orgCalMonth.getFullYear(), orgCalMonth.getMonth() + n, 1);
   orgRenderCal();
 }
-function orgCalPick(iso) { orgCalSel = iso; orgRenderCal(); }
+function orgCalPick(iso) {
+  orgCalSel = iso;
+  const root = orgEl('org-cal'), cells = root.querySelectorAll('[data-k]'), det = root.querySelector('.cal-detail');
+  if (!cells.length || !det) { orgRenderCal(); return; }
+  cells.forEach(c => c.classList.toggle('sel', c.dataset.k === iso));
+  det.outerHTML = orgCalDetail(orgCalEvents());
+}
 function orgCalSetFilter(f) { orgCalFilter = f; orgRenderCal(); }
 function orgRenderCal() {
   if (orgCalView === 'semanas') return orgRenderWeeks();
@@ -2418,7 +2463,7 @@ function orgRenderCal() {
     if (i === 35 && d.getMonth() !== m) break;
     const list = ev[k] || [], exams = list.filter(e => e.k === 'examen'), dues = list.filter(e => e.k === 'ob' && orgIsBig(e.t));
     const people = ['carlos', 'sanaa'].filter(pp => list.some(e => e.persona === pp && e.k !== 'examen'));
-    cells += `<button class="cal-day ${d.getMonth() !== m ? 'out' : ''} ${k === today ? 'today' : ''} ${k === orgCalSel ? 'sel' : ''} ${exams.length ? 'has-exam' : ''}" onclick="orgCalPick('${k}')" aria-label="${orgEsc(orgFmtDay(k))}${exams.length ? ', examen' : ''}${list.length ? ', ' + list.length + ' cosas' : ''}">
+    cells += `<button data-k="${k}" class="cal-day ${d.getMonth() !== m ? 'out' : ''} ${k === today ? 'today' : ''} ${k === orgCalSel ? 'sel' : ''} ${exams.length ? 'has-exam' : ''}" onclick="orgCalPick('${k}')" aria-label="${orgEsc(orgFmtDay(k))}${exams.length ? ', examen' : ''}${list.length ? ', ' + list.length + ' cosas' : ''}">
       <span class="cal-num">${d.getDate()}</span>
       ${exams.length ? `<span class="cal-ex">${orgEsc(exams[0].t.split(' · ')[0])}</span>` : dues.length ? `<span class="cal-ex due">${orgEsc(dues[0].t.split(/[\s(]/)[0])}</span>` : ''}
       <span class="cal-dots">${people.map(pp => `<span class="cal-dot ${pp}"></span>`).join('')}</span>
@@ -2434,7 +2479,7 @@ function orgRenderCal() {
   orgEl('org-cal').innerHTML = orgCalTop() + `
     <div class="cal-head">
       <button class="cal-nav" onclick="orgCalMove(-1)" aria-label="Mes anterior">‹</button>
-      <span class="cal-title">${orgEsc(orgCalMonth.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' }))}</span>
+      <span class="cal-title">${orgEsc(ORG_FMT.mes.format(orgCalMonth))}</span>
       <button class="cal-nav" onclick="orgCalMove(1)" aria-label="Mes siguiente">›</button>
     </div>
     <div class="cal-grid">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<div class="cal-dow">${x}</div>`).join('')}${cells}</div>
@@ -2473,15 +2518,15 @@ function orgRenderWeeks() {
     for (let i = 0; i < 5; i++) {
       const d = day(w * 7 + i), k = orgIsoD(d);
       const list = (ev[k] || []).slice().sort((a, b) => order[a.k] - order[b.k]);
-      cells += `<button class="cal-wk ${k === today ? 'today' : ''} ${k === orgCalSel ? 'sel' : ''} ${k < today ? 'past' : ''}" onclick="orgCalPick('${k}')" aria-label="${orgEsc(orgFmtDay(k))}, ${list.length} cosas">
-        <span class="cal-wk-d"><b>${d.getDate()}</b>${orgEsc(d.toLocaleDateString('es-ES', { weekday: 'short' }))}</span>
+      cells += `<button data-k="${k}" class="cal-wk ${k === today ? 'today' : ''} ${k === orgCalSel ? 'sel' : ''} ${k < today ? 'past' : ''}" onclick="orgCalPick('${k}')" aria-label="${orgEsc(orgFmtDay(k))}, ${list.length} cosas">
+        <span class="cal-wk-d"><b>${d.getDate()}</b>${orgEsc(ORG_FMT.sem.format(d))}</span>
         ${list.map(e => `<span class="cal-it ${e.persona} ${e.k === 'examen' ? 'ex' : ''} ${e.k === 'ob' && orgIsBig(e.t) ? 'big' : ''} ${e.h ? 'done' : ''}">${e.k === 'examen' ? '📅 ' : ''}${orgEsc(e.t.split(' · ')[0])}</span>`).join('')}
       </button>`;
     }
     [5, 6].forEach(i => { const d = day(w * 7 + i), k = orgIsoD(d); weekend.push({ k, d, n: (ev[k] || []).length }); });
   }
   const a = day(0), b = day(11);
-  const title = `${a.getDate()} ${a.toLocaleDateString('es-ES', { month: 'short' })} – ${b.getDate()} ${b.toLocaleDateString('es-ES', { month: 'short', year: 'numeric' })}`;
+  const title = `${a.getDate()} ${ORG_FMT.mesCorto.format(a)} – ${b.getDate()} ${ORG_FMT.mesCortoAnio.format(b)}`;
   orgEl('org-cal').innerHTML = orgCalTop() + `
     <div class="cal-head">
       <button class="cal-nav" onclick="orgCalMove(-1)" aria-label="Semana anterior">‹</button>
@@ -2489,7 +2534,7 @@ function orgRenderWeeks() {
       <button class="cal-nav" onclick="orgCalMove(1)" aria-label="Semana siguiente">›</button>
     </div>
     <div class="cal-grid wk">${cells}</div>
-    <div class="cal-weekend"><span>Fines de semana:</span>${weekend.map(x => `<button class="${x.n ? 'has' : ''}" onclick="orgCalPick('${x.k}')">${orgEsc(x.d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' }))}${x.n ? ` · ${x.n}` : ''}</button>`).join('')}</div>
+    <div class="cal-weekend"><span>Fines de semana:</span>${weekend.map(x => `<button class="${x.n ? 'has' : ''}" onclick="orgCalPick('${x.k}')">${orgEsc(ORG_FMT.semDia.format(x.d))}${x.n ? ` · ${x.n}` : ''}</button>`).join('')}</div>
     <div class="cal-legend"><span><span class="cal-dot carlos"></span>Carlos</span><span><span class="cal-dot sanaa"></span>Sanaa</span><span style="color:var(--gold);font-weight:700;">📅 Examen</span></div>
     ${orgCalDetail(ev)}`;
 }
